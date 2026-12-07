@@ -98,7 +98,6 @@ class Scraping(
             logd("Got request to access_token")
             val response: APIResponse = route.fetch()
             val body = response.text()
-            logd("Got access token: $body")
             jsonAccessTokenResponse = json.decodeFromString(body)
             browserContext.close()
             browser.close()
@@ -189,7 +188,6 @@ class Scraping(
   private fun scrape(headless: Boolean) {
     logd("Scraping access token")
     val accessToken = scrapeAccessToken(headless)
-    logd("Scraped access token: $accessToken")
     val edfClient = EdfClient(accessToken)
     runBlocking {
       logd("Getting sites")
